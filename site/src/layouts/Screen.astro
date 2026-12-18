@@ -1,6 +1,9 @@
 ---
 // Screen.astro — every inside page: lilac bezel framing the CRT-style LCD,
 // key hints and tab strip on the screen, power button on the bezel. Each tab is a real route, so this works without JS;
+// On phones the page stays a handheld: the bezel and LCD sit in the shell above
+// a control deck (d-pad, A/B, lozenges) whose buttons are links to the
+// neighbouring tabs, Home and Ask, so it also works without JS.
 // the script below only adds ← → / Enter / Esc and live lab status. With JS, the
 // ClientRouter swaps tabs inside one document, so the pixel cursor carries
 // across tab changes instead of reloading with the page.
@@ -21,14 +24,22 @@ export interface Props {
 const { title, description, math = false, active } = Astro.props;
 const site = getSiteData();
 
-const tabs: Array<{ id: Tab; href: string; label: string }> = [
-  { id: 'home',     href: '/home',     label: 'Home' },
-  { id: 'research', href: '/research', label: 'Research' },
-  { id: 'notebook', href: '/notebook', label: 'Notebook' },
-  { id: 'now',      href: '/now',      label: 'Now' },
-  { id: 'cv',       href: '/cv',       label: 'CV' },
-  { id: 'ask',      href: '/ask',      label: 'Ask' },
+// `short` is what fits on a d-pad arm.
+const tabs: Array<{ id: Tab; href: string; label: string; short: string }> = [
+  { id: 'home',     href: '/home',     label: 'Home',     short: 'Home' },
+  { id: 'research', href: '/research', label: 'Research', short: 'Work' },
+  { id: 'notebook', href: '/notebook', label: 'Notebook', short: 'Notes' },
+  { id: 'now',      href: '/now',      label: 'Now',      short: 'Now' },
+  { id: 'cv',       href: '/cv',       label: 'CV',       short: 'CV' },
+  { id: 'ask',      href: '/ask',      label: 'Ask',      short: 'Ask' },
 ];
+
+// The deck's d-pad steps through the tabs, like the arrow keys.
+const at = Math.max(0, tabs.findIndex(t => t.id === active));
+const prev = tabs[(at - 1 + tabs.length) % tabs.length];
+const next = tabs[(at + 1) % tabs.length];
+// B goes Home; on Home itself it switches the handheld off.
+const back = active === 'home' ? { href: '/', label: 'Off', name: 'Switch off' } : { href: '/home', label: 'Home', name: 'Home' };
 
 const [firstName, ...rest] = site.name.split(' ');
 ---
@@ -73,11 +84,44 @@ const [firstName, ...rest] = site.name.split(' ');
       </main>
 
     </section>
+
+    <!-- Phones only: the rest of the handheld, under the screen. -->
+    <nav class="deck" aria-label="Handheld controls">
+      <span class="deck-mark" aria-hidden="true"><small>{firstName.toLowerCase()}</small> {rest.join(' ')}</span>
+      <div class="deck-controls">
+        <div class="deck-pad">
+          <!-- Up and Down scroll the screen; enabled by the script. -->
+          <button class="deck-arm up" type="button" data-scroll="-1" aria-label="Scroll up" disabled>Up</button>
+          <a class="deck-arm left" href={prev.href} aria-label={`Previous: ${prev.label}`}>{prev.short}</a>
+          <span class="deck-hub" aria-hidden="true"></span>
+          <a class="deck-arm right" href={next.href} aria-label={`Next: ${next.label}`}>{next.short}</a>
+          <button class="deck-arm down" type="button" data-scroll="1" aria-label="Scroll down" disabled>Down</button>
+        </div>
+        <div class="deck-ab">
+          <a class="deck-btn b" href={back.href} aria-label={back.name}>
+            <span class="deck-dome" aria-hidden="true">B</span><span class="deck-label" aria-hidden="true">{back.label}</span>
+          </a>
+          <a class="deck-btn a" href="/ask" aria-label="Ask a question">
+            <span class="deck-dome" aria-hidden="true">A</span><span class="deck-label" aria-hidden="true">Ask</span>
+          </a>
+        </div>
+      </div>
+      <div class="deck-bottom">
+        <div class="deck-lozenges">
+          <a class="deck-loz" href={site.links.github} rel="me"><span class="deck-loz-btn" aria-hidden="true"></span><span class="deck-label">GitHub</span></a>
+          <a class="deck-loz" href={site.links.scholar} rel="me"><span class="deck-loz-btn" aria-hidden="true"></span><span class="deck-label">Scholar</span></a>
+        </div>
+        <span class="deck-speaker" aria-hidden="true">
+          {Array.from({ length: 6 }, () => <span class="deck-slot"></span>)}
+        </span>
+      </div>
+    </nav>
   </div>
 </Base>
 
 <script>
   import { navigate } from 'astro:transitions/client';
+  import { hapticsFor } from '../lib/haptics';
 
   // These listeners are registered once and survive tab swaps, so they look up
   // the current page's tabs each time rather than holding on to old elements.
@@ -114,6 +158,21 @@ const [firstName, ...rest] = site.name.split(' ');
       if (ask) { ask.focus(); return; }
       navigate('/ask');
     }
+  });
+
+  // ── Deck (phones): a tick under the thumb on every control ────────────────
+  hapticsFor('.deck-arm, .deck-btn, .deck-loz');
+
+  // ── Deck (phones): Up and Down scroll the LCD ─────────────────────────────
+  const enableDeck = () => document.querySelectorAll<HTMLButtonElement>('.deck-arm[data-scroll]').forEach(b => { b.disabled = false; });
+  document.addEventListener('astro:page-load', enableDeck);
+  enableDeck();
+  document.addEventListener('click', (e) => {
+    const arm = e.target instanceof Element ? e.target.closest<HTMLButtonElement>('.deck-arm[data-scroll]') : null;
+    const scroller = document.querySelector<HTMLElement>('.lcd-scroll');
+    if (!arm || !scroller) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scroller.scrollBy({ top: Number(arm.dataset.scroll) * scroller.clientHeight * 0.7, behavior: calm ? 'auto' : 'smooth' });
   });
 
   // ── Lab telemetry: LED in the bezel follows /api/lab.json ─────────────────

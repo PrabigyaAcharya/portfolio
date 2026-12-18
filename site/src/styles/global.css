@@ -318,16 +318,131 @@ html[data-astro-transition]::view-transition-new(*) { animation: none; }
 .power:hover, .power:focus-visible { color: color-mix(in srgb, var(--led) 70%, black); }
 .power:active { transform: translateY(2px); box-shadow: 0 0 0 transparent, inset 0 1px 0 rgba(255,255,255,.4); }
 
+/* ── Phones: the page stays a handheld ───────────────────────────────────── */
+/* The window never scrolls here either. The shell fills it; the bezel and LCD
+   take the upper part and the control deck sits beneath, as on the landing
+   device. The LCD scrolls inside itself. */
+
+.deck { display: none; }
+
 @media (max-width: 700px) {
-  .screen-wrap { height: auto; min-height: 100dvh; overflow: visible; }
-  .bezel { padding: 4px 6px 18px; border-radius: 0 0 28px 0; }
-  .lcd { overflow: visible; }
-  .lcd-scroll { overflow: visible; padding: 10px 14px 28px; gap: 18px; }
+  .screen-wrap {
+    flex-direction: column;
+    padding: 10px 10px 0;
+    background-color: var(--shell);
+    background-image: var(--shell-grain);
+  }
+  .bezel { padding: 4px 8px 14px; border-radius: 8px 8px 30px 8px; }
+  .lcd-scroll { padding: 10px 12px 24px; gap: 18px; }
   .bezel-bar .wordmark { display: none; }
-  .tab-row { margin: 0 -8px; }
-  .tab { padding: 10px 10px; font-size: 11px; }
+  .tab-row { margin: 0 -6px; }
+  .tab { min-height: 34px; padding: 8px 8px; font-size: 10px; }
   .key-hints { display: none; }
   .lcd::before { display: none; }
+
+  .deck {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .deck a { color: inherit; text-decoration: none; }
+  .deck-mark { font-family: var(--font-print); font-style: italic; font-weight: 700; font-size: 15px; color: var(--print-blue); }
+  .deck-mark small { font-weight: 500; font-size: 11px; }
+  .deck-controls { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px 0; }
+
+  .deck-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    grid-template-rows: repeat(3, 40px);
+    filter: drop-shadow(0 3px 0 var(--pad-shadow));
+  }
+  .deck-arm {
+    display: flex;
+    margin: 0;
+    border: 0;
+    background-color: var(--pad);
+    font-family: var(--font-lcd);
+    font-size: 7px;
+    line-height: 1;
+    color: var(--pad-label);
+  }
+  .deck .deck-arm { color: var(--pad-label); }
+  .deck-arm:is(.up, .down) { grid-column: 2; justify-content: center; padding: 5px 0; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 2px, transparent 2px 5px); }
+  .deck-arm:is(.left, .right) { grid-row: 2; align-items: center; padding: 0 5px; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, transparent 2px 5px); }
+  .deck-arm.up    { grid-row: 1; align-items: flex-start; border-radius: 4px 4px 0 0; }
+  .deck-arm.down  { grid-row: 3; align-items: flex-end; border-radius: 0 0 4px 4px; }
+  .deck-arm.left  { grid-column: 1; justify-content: flex-start; border-radius: 4px 0 0 4px; }
+  .deck-arm.right { grid-column: 3; justify-content: flex-end; border-radius: 0 4px 4px 0; }
+  .deck-hub { grid-column: 2; grid-row: 2; background: radial-gradient(circle at 50% 45%, var(--pad-dimple) 0 8px, var(--pad) 9px); }
+  .deck-arm:active { background-color: var(--pad-dimple); }
+  .deck-arm:focus-visible { outline: 2px solid var(--print-blue); outline-offset: 1px; }
+
+  .deck-ab { display: flex; gap: 16px; align-items: flex-end; padding-right: 4px; transform: rotate(-12deg); }
+  .deck-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .deck-btn.b { transform: translateY(12px); }
+  .deck-dome {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, var(--magenta-hi) 0, var(--magenta) 48%, var(--magenta-lo) 100%);
+    box-shadow: 0 4px 0 var(--magenta-shadow), inset 0 -3px 0 rgba(0,0,0,.2), inset 0 2px 0 rgba(255,255,255,.18);
+    font-family: var(--font-print);
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--magenta-letter);
+    text-shadow: 0 1px 0 rgba(255,255,255,.22);
+    transform: rotate(12deg);
+  }
+  .deck-btn:active .deck-dome {
+    transform: rotate(12deg) translateY(3px);
+    box-shadow: 0 1px 0 var(--magenta-shadow), inset 0 -2px 0 rgba(0,0,0,.2), inset 0 2px 0 rgba(255,255,255,.12);
+  }
+  .deck-btn:focus-visible { outline: none; }
+  .deck-btn:focus-visible .deck-dome { outline: 3px solid var(--print-blue); outline-offset: 3px; }
+  .deck-label {
+    font-family: var(--font-print);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--print-blue);
+  }
+
+  .deck-bottom { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 6px; }
+  .deck-lozenges { display: flex; gap: 16px; transform: translateX(44px); }
+  .deck-loz { display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 8px; }
+  .deck-loz-btn {
+    display: block;
+    width: 48px;
+    height: 14px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--lozenge-hi) 0, var(--lozenge) 55%, var(--lozenge-lo) 100%);
+    box-shadow: 0 2px 0 var(--lozenge-shadow), inset 0 1px 0 rgba(255,255,255,.4);
+    transform: skewX(-14deg);
+  }
+  .deck-loz:active .deck-loz-btn { transform: skewX(-14deg) translateY(2px); box-shadow: 0 0 0 transparent, inset 0 1px 0 rgba(255,255,255,.4); }
+  .deck-loz:focus-visible { outline: none; }
+  .deck-loz:focus-visible .deck-loz-btn { outline: 2px solid var(--print-blue); outline-offset: 2px; }
+  .deck-speaker { display: flex; gap: 7px; padding-right: 4px; transform: rotate(-12deg); }
+  .deck-slot {
+    display: block;
+    width: 5px;
+    height: 40px;
+    border-radius: 3px;
+    background: var(--speaker);
+    box-shadow: inset 0 2px 3px rgba(0,0,0,.4), 0 1px 0 var(--speaker-hi);
+  }
+}
+
+/* A phone on its side has no room for the deck: the screen takes the window. */
+@media (max-width: 700px) and (max-height: 520px) {
+  .deck { display: none; }
+  .screen-wrap { padding-bottom: 10px; }
 }
 
 /* Pixel cursors inside the handheld: a 2× pixel arrow, and a pixel hand on
@@ -621,7 +736,7 @@ kbd {
 @media print {
   .screen-wrap { height: auto; padding: 0; overflow: visible; }
   .bezel { background: none; box-shadow: none; padding: 0; }
-  .bezel-bar, .tab-row, .btn-row { display: none !important; }
+  .bezel-bar, .tab-row, .btn-row, .deck { display: none !important; }
   .key-hints, .lcd::before, .lcd::after { display: none !important; }
   .lcd, .lcd-scroll { overflow: visible; background: white; color: black; box-shadow: none; padding: 0; }
   .lcd-display { text-shadow: none; }
