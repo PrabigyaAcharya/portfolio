@@ -17,6 +17,21 @@ mcp_endpoint: "https://prabigya.com.np/mcp"
 portrait:
   src: "portrait.txt"
   alt: "Pixel-art cartoon of Prabigya Acharya: swept hair, round glasses, a wide grin, an open jacket"
+# What the home page, get_bio and the Ask box lead with. An entry is either a
+# paper from publications.yaml ({ publication: <id>, label }) or free-standing
+# ({ label, title, detail, href }).
+highlights:
+  - publication: khanal2027scenebench
+    label: "Paper · 3DV 2027"
+    detail: "A benchmark for how well vision-language models understand 3D scenes, accepted at 3DV 2027. I built its agentic annotation pipeline and human-in-the-loop validation."
+  - label: "Startup"
+    title: "Preamb"
+    detail: "A design and engineering studio for AI founders that I co-founded with three friends. I handle AI engineering and training."
+    href: "https://preamb.com/"
+  - label: "Project"
+    title: "3Drishya 2.0"
+    detail: "A 3D exhibition of Nepalese heritage sites reconstructed with Gaussian splatting, viewable in the browser."
+    href: "https://3-drishya-2-0.vercel.app/"
 research_threads:
   - id: thread-1
     name: "NLP"

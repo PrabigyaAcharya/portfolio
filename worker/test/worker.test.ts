@@ -444,6 +444,50 @@ describe('ask-box', () => {
     expect(ids.some(id => id.startsWith('post-'))).toBe(true);
   });
 
+  it('sends overview documents: highlights, the counted publication list, the timeline', async () => {
+    const { coreDocuments } = await import('../src/askbox.js');
+    const { publications, site } = await import('../src/content-bundle.js');
+    const docs = coreDocuments('https://x.test');
+    const byId = new Map(docs.map(d => [d.id, d]));
+    const list = byId.get('publications-list')!;
+    expect(list.text).toContain(`${publications.length} publications in total`);
+    for (const p of publications) expect(list.text).toContain(p.title);
+    expect(byId.get('career-timeline')!.text).toContain('Current roles');
+    if (site.highlights.length) {
+      const hl = byId.get('highlights')!;
+      expect(hl.text.split('\n').length).toBe(site.highlights.length + 1);
+    }
+  });
+
+  it('resolves a paper highlight from publications.yaml', async () => {
+    const { resolveHighlights } = await import('../src/highlights.js');
+    const { publications, site } = await import('../src/content-bundle.js');
+    const resolved = resolveHighlights('https://x.test/');
+    expect(resolved.length).toBe(site.highlights.length);
+    site.highlights.forEach((h, i) => {
+      if (!h.publication) return;
+      const pub = publications.find(p => p.id === h.publication)!;
+      expect(resolved[i].title).toBe(pub.title);
+      expect(resolved[i].url).toBe(`https://x.test/research#${pub.id}`);
+    });
+  });
+
+  it('tells the model that "you" is the site owner and never to answer as them', async () => {
+    const { buildAskPrompt } = await import('../src/askbox.js');
+    const { system } = buildAskPrompt('who are you?');
+    expect(system).toContain('never write as "I"');
+    expect(system).toContain('All publications');
+  });
+
+  it('cleans an answer cut off by the token limit', async () => {
+    const { readAnswer } = await import('../src/askbox.js');
+    const out = readAnswer({
+      finish_reason: 'MAX_TOKENS',
+      message: { content: [{ type: 'text', text: 'First sentence.\n\n- Second one. Third has <co' }] },
+    }, []);
+    expect(out.answer).toBe('First sentence. Second one.');
+  });
+
   it('ranks notebook sections by the words that matter, ignoring filler', async () => {
     const { rank } = await import('../src/askbox.js');
     const docs = [

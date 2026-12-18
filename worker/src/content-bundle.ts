@@ -1,5 +1,5 @@
 // AUTO-GENERATED — do not edit by hand; run `npm run bundle-content`
-// Generated at: 2026-11-01T12:34:58.690Z
+// Generated at: 2026-12-18T13:25:34.353Z
 
 export interface ResearchThread {
   id: string;
@@ -15,6 +15,14 @@ export interface SiteLinks {
   cv_pdf?: string;
 }
 
+export interface SiteHighlight {
+  label: string;
+  publication?: string;
+  title?: string;
+  detail?: string;
+  href?: string;
+}
+
 export interface SiteConfig {
   name: string;
   role: string;
@@ -23,6 +31,7 @@ export interface SiteConfig {
   links: SiteLinks;
   mcp_endpoint: string;
   research_threads: ResearchThread[];
+  highlights: SiteHighlight[];
   portrait?: { src: string; alt: string };
 }
 
@@ -75,6 +84,7 @@ export interface CvProject {
   description: string;
   tech: string[];
   link: string;
+  demo?: string;
 }
 
 export interface CvData {
@@ -145,6 +155,25 @@ export const site: SiteConfig = {
       "blurb": "Papers co-authored with the undergraduates I supervise at Sunway College Kathmandu, presented at the 2nd MVIC National Conference."
     }
   ],
+  "highlights": [
+    {
+      "label": "Paper · 3DV 2027",
+      "publication": "khanal2027scenebench",
+      "detail": "A benchmark for how well vision-language models understand 3D scenes, accepted at 3DV 2027. I built its agentic annotation pipeline and human-in-the-loop validation."
+    },
+    {
+      "label": "Startup",
+      "title": "Preamb",
+      "detail": "A design and engineering studio for AI founders that I co-founded with three friends. I handle AI engineering and training.",
+      "href": "https://preamb.com/"
+    },
+    {
+      "label": "Project",
+      "title": "3Drishya 2.0",
+      "detail": "A 3D exhibition of Nepalese heritage sites reconstructed with Gaussian splatting, viewable in the browser.",
+      "href": "https://3-drishya-2-0.vercel.app/"
+    }
+  ],
   "portrait": {
     "src": "portrait.txt",
     "alt": "Pixel-art cartoon of Prabigya Acharya: swept hair, round glasses, a wide grin, an open jacket"
@@ -152,6 +181,27 @@ export const site: SiteConfig = {
 };
 
 export const publications: Publication[] = [
+  {
+    "id": "khanal2027scenebench",
+    "title": "SceneBench: A Hierarchical Benchmark for Vision-Language Understanding of 3D Scenes",
+    "authors": [
+      "Anubhav Khanal",
+      "Prabigya Acharya",
+      "Roshni Poudel",
+      "Sujan Kapali",
+      "Bigyan Bhatta",
+      "Pramish Paudel",
+      "Francois Rameau",
+      "Danda Pani Paudel"
+    ],
+    "venue": "International Conference on 3D Vision (3DV) 2027 (accepted)",
+    "year": 2027,
+    "thread": "thread-2",
+    "backstory": "Designed and built the agentic annotation pipeline and the human-in-the-loop validation workflow.",
+    "links": {},
+    "bibtex": "@inproceedings{khanal2027scenebench,\n  title     = {SceneBench: A Hierarchical Benchmark for Vision-Language Understanding of 3D Scenes},\n  author    = {Khanal, Anubhav and Acharya, Prabigya and Poudel, Roshni and Kapali, Sujan and Bhatta, Bigyan and Paudel, Pramish and Rameau, Francois and Paudel, Danda Pani},\n  booktitle = {International Conference on 3D Vision (3DV)},\n  year      = {2027},\n}\n",
+    "selected": true
+  },
   {
     "id": "acharya2026generating",
     "title": "Generating Curriculum Grounded Nepali Questions Based On Bloom’s Taxonomy",
@@ -252,8 +302,9 @@ export const publications: Publication[] = [
 ];
 
 export const now: NowData = {
-  "updated": "2026-11-01",
+  "updated": "2026-12-18",
   "working_on": [
+    "Building Preamb, a design and engineering studio for AI founders, with three friends",
     "Building agents at Cyberensic",
     "Research coordinator at Sunway"
   ],
@@ -283,6 +334,17 @@ export const cv: CvData = {
     }
   ],
   "positions": [
+    {
+      "org": "Preamb",
+      "role": "Co-founder, AI Engineering and Training",
+      "start": "2026",
+      "end": "Present",
+      "note": "Design and engineering studio for AI founders · preamb.com",
+      "details": [
+        "Co-founded Preamb with three friends from Nepal: a small studio that designs and builds software for founders working with AI.",
+        "Responsible for AI engineering and training."
+      ]
+    },
     {
       "org": "Sunway College Kathmandu",
       "role": "Undergraduate Research Coordinator",
@@ -327,7 +389,7 @@ export const cv: CvData = {
       "end": "Mar 2026",
       "note": "Supervisor: Dr. Danda Pani Paudel",
       "details": [
-        "Developed a hierarchical 3D scene description framework for Gaussian Splatting scenes (SceneBench, under review at 3DV 2027).",
+        "Developed a hierarchical 3D scene description framework for Gaussian Splatting scenes (SceneBench, accepted at 3DV 2027).",
         "Designed and built the LangGraph-based agentic pipeline that generates hierarchical scene descriptions from 3D scenes and object labels, and the human-in-the-loop validation workflow around it.",
         "Curated a dataset of 966 3D Gaussian Splatting scenes with hierarchical descriptions, 3D bounding boxes and scene question–answer pairs.",
         "Tools: Python, PyTorch, LangChain, LangGraph."
@@ -426,7 +488,7 @@ export const cv: CvData = {
   ],
   "projects": [
     {
-      "title": "3D Exhibition Environment using 3D Gaussian Splatting",
+      "title": "3Drishya 2.0 – 3D Exhibition Environment using 3D Gaussian Splatting",
       "description": "Full pipeline for 3D reconstruction and interactive visualization of Nepalese heritage sites using NeRF and Gaussian Splatting. Digitized 3 temples in Patan with occlusion masking; integrated into a Three.js exhibition platform.",
       "tech": [
         "Python",
@@ -435,7 +497,8 @@ export const cv: CvData = {
         "Gaussian Splatting",
         "Blender"
       ],
-      "link": "https://github.com/Pramish-Aryal/3Drishya-2.0"
+      "link": "https://github.com/Pramish-Aryal/3Drishya-2.0",
+      "demo": "https://3-drishya-2-0.vercel.app/"
     },
     {
       "title": "Discrypt – Privacy-Preserving Language Model",

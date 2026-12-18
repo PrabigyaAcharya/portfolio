@@ -76,6 +76,15 @@ for (const pub of publications) {
   }
 }
 
+// ── Check 2b: highlights reference real publications ──────────────────────────
+
+const publicationIds = new Set(publications.map((p) => p.id));
+for (const h of (site as { highlights?: Array<{ publication?: string }> }).highlights ?? []) {
+  if (h.publication && !publicationIds.has(h.publication)) {
+    warn(`site.yaml highlight: publication "${h.publication}" not found in publications.yaml`);
+  }
+}
+
 // ── Check 3: non-draft notebook posts would appear in API ────────────────────
 
 console.log('[check-invariants] Checking notebook posts...');

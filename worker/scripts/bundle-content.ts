@@ -117,6 +117,14 @@ export interface SiteLinks {
   cv_pdf?: string;
 }
 
+export interface SiteHighlight {
+  label: string;
+  publication?: string;
+  title?: string;
+  detail?: string;
+  href?: string;
+}
+
 export interface SiteConfig {
   name: string;
   role: string;
@@ -125,6 +133,7 @@ export interface SiteConfig {
   links: SiteLinks;
   mcp_endpoint: string;
   research_threads: ResearchThread[];
+  highlights: SiteHighlight[];
   portrait?: { src: string; alt: string };
 }
 
@@ -177,6 +186,7 @@ export interface CvProject {
   description: string;
   tech: string[];
   link: string;
+  demo?: string;
 }
 
 export interface CvData {

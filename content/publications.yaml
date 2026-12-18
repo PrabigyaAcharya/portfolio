@@ -15,6 +15,23 @@
 #     @inproceedings{surname2026keyword, …}
 #   selected: true
 
+- id: khanal2027scenebench
+  title: "SceneBench: A Hierarchical Benchmark for Vision-Language Understanding of 3D Scenes"
+  authors: ["Anubhav Khanal", "Prabigya Acharya", "Roshni Poudel", "Sujan Kapali", "Bigyan Bhatta", "Pramish Paudel", "Francois Rameau", "Danda Pani Paudel"]
+  venue: "International Conference on 3D Vision (3DV) 2027 (accepted)"
+  year: 2027
+  thread: thread-2
+  backstory: "Designed and built the agentic annotation pipeline and the human-in-the-loop validation workflow."
+  links: {}
+  bibtex: |
+    @inproceedings{khanal2027scenebench,
+      title     = {SceneBench: A Hierarchical Benchmark for Vision-Language Understanding of 3D Scenes},
+      author    = {Khanal, Anubhav and Acharya, Prabigya and Poudel, Roshni and Kapali, Sujan and Bhatta, Bigyan and Paudel, Pramish and Rameau, Francois and Paudel, Danda Pani},
+      booktitle = {International Conference on 3D Vision (3DV)},
+      year      = {2027},
+    }
+  selected: true
+
 - id: acharya2026generating
   title: "Generating Curriculum Grounded Nepali Questions Based On Bloom’s Taxonomy"
   authors: ["Prabigya Acharya"]

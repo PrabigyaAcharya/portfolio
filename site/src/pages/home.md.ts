@@ -2,13 +2,14 @@
 export const prerender = true;
 
 import type { APIRoute } from 'astro';
-import { getNow, getPortrait, getSiteData } from '../lib/content';
+import { getHighlights, getNow, getPortrait, getSiteData } from '../lib/content';
 
 export const GET: APIRoute = (context) => {
   const base = context.site?.href.replace(/\/$/, '') ?? 'https://prabigya.com.np';
   const site = getSiteData();
   const now = getNow();
   const portrait = getPortrait();
+  const highlights = getHighlights().map(h => ({ ...h, href: h.href.startsWith('/') ? `${base}${h.href}` : h.href }));
 
   const lines: string[] = [
     `# ${site.name}`,
@@ -21,6 +22,12 @@ export const GET: APIRoute = (context) => {
     '',
     `Location: ${site.location}`,
     '',
+    ...(highlights.length ? [
+      `## Highlights`,
+      '',
+      ...highlights.map(h => `- **[${h.title}](${h.href})** (${h.label})${h.detail ? ` — ${h.detail}` : ''}`),
+      '',
+    ] : []),
     `## Research threads`,
     '',
     ...site.research_threads.map(t => `- **${t.name}** — ${t.blurb}`),

@@ -12,6 +12,14 @@ education:
       - "Final-year project: a 3D exhibition environment built on 3D Gaussian Splatting, a reconstruction pipeline for heritage sites with an interactive web-based viewer and editor. Supervised by Dr. Jyoti Tandukar (major project) and Dr. Subarna Shakya (minor project)."
 
 positions:
+  - org: "Preamb"
+    role: "Co-founder, AI Engineering and Training"
+    start: "2026"
+    end: "Present"
+    note: "Design and engineering studio for AI founders · preamb.com"
+    details:
+      - "Co-founded Preamb with three friends from Nepal: a small studio that designs and builds software for founders working with AI."
+      - "Responsible for AI engineering and training."
   - org: "Sunway College Kathmandu"
     role: "Undergraduate Research Coordinator"
     start: "Apr 2026"
@@ -46,7 +54,7 @@ positions:
     end: "Mar 2026"
     note: "Supervisor: Dr. Danda Pani Paudel"
     details:
-      - "Developed a hierarchical 3D scene description framework for Gaussian Splatting scenes (SceneBench, under review at 3DV 2027)."
+      - "Developed a hierarchical 3D scene description framework for Gaussian Splatting scenes (SceneBench, accepted at 3DV 2027)."
       - "Designed and built the LangGraph-based agentic pipeline that generates hierarchical scene descriptions from 3D scenes and object labels, and the human-in-the-loop validation workflow around it."
       - "Curated a dataset of 966 3D Gaussian Splatting scenes with hierarchical descriptions, 3D bounding boxes and scene question–answer pairs."
       - "Tools: Python, PyTorch, LangChain, LangGraph."
@@ -119,10 +127,11 @@ teaching:
 
 # Not on the PDF CV; kept for the ask-box context.
 projects:
-  - title: "3D Exhibition Environment using 3D Gaussian Splatting"
+  - title: "3Drishya 2.0 – 3D Exhibition Environment using 3D Gaussian Splatting"
     description: "Full pipeline for 3D reconstruction and interactive visualization of Nepalese heritage sites using NeRF and Gaussian Splatting. Digitized 3 temples in Patan with occlusion masking; integrated into a Three.js exhibition platform."
     tech: ["Python", "PyTorch", "Three.js", "Gaussian Splatting", "Blender"]
     link: "https://github.com/Pramish-Aryal/3Drishya-2.0"
+    demo: "https://3-drishya-2-0.vercel.app/"
   - title: "Discrypt – Privacy-Preserving Language Model"
     description: "NLP model using T5-small and Mistral-7B fine-tuned with QLoRA for PII detection and masking in chat conversations. REST API with Flask; deployed as a Discord bot for real-time privacy protection."
     tech: ["Python", "Hugging Face", "Flask", "AWS SageMaker", "T5", "Mistral-7B"]

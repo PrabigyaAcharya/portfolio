@@ -16,6 +16,18 @@ export const SiteLinksSchema = z.object({
   cv_pdf: z.string().optional(),
 });
 
+// A highlight is a paper from publications.yaml ({ publication, label }) or a
+// free-standing item ({ label, title, detail, href }).
+export const HighlightSchema = z.object({
+  label: z.string(),
+  publication: z.string().optional(),
+  title: z.string().optional(),
+  detail: z.string().optional(),
+  href: z.string().optional(),
+}).refine(h => !!h.publication || (!!h.title && !!h.href), {
+  message: "A highlight needs either `publication` or both `title` and `href`",
+});
+
 export const SiteSchema = z.object({
   name: z.string(),
   role: z.string(),
@@ -24,6 +36,7 @@ export const SiteSchema = z.object({
   links: SiteLinksSchema,
   mcp_endpoint: z.string().url(),
   research_threads: z.array(ResearchThreadSchema),
+  highlights: z.array(HighlightSchema).default([]),
   // Photo in content/ that scripts/build-portrait.ts turns into the LCD pixel portrait.
   portrait: z.object({ src: z.string(), alt: z.string() }).optional(),
 });
@@ -92,6 +105,7 @@ export const CVProjectSchema = z.object({
   description: z.string(),
   tech: z.array(z.string()),
   link: z.string(),
+  demo: z.string().optional(),   // live version, when there is one
 });
 
 export const CVSchema = z.object({

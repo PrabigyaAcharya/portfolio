@@ -1,9 +1,11 @@
 ---
 import Screen from '../layouts/Screen.astro';
-import { getSiteData } from '../lib/content';
+import { getSiteData, getHighlights } from '../lib/content';
 import Portrait from '../components/Portrait.astro';
 
 const site = getSiteData();
+const highlights = getHighlights();
+const external = (href: string) => /^https?:/.test(href);
 ---
 <Screen title="Home" description={site.tagline} active="home">
   <div class="view home-view">
@@ -12,6 +14,24 @@ const site = getSiteData();
       <h1 class="lcd-display">{site.name}</h1>
     </div>
     <p class="lcd-lede">{site.tagline}.</p>
+    {highlights.length > 0 && (
+      <section class="home-highlights" aria-labelledby="highlights-title">
+        <h2 id="highlights-title" class="lcd-label">Highlights</h2>
+        <ul class="lcd-rows">
+          {highlights.map(h => (
+            <li>
+              <a class="lcd-row" href={h.href} target={external(h.href) ? '_blank' : undefined} rel={external(h.href) ? 'noopener noreferrer' : undefined}>
+                <span class="row-main">
+                  <span class="row-title">{h.title}</span>
+                  {h.detail && <span class="row-sub">{h.detail}</span>}
+                </span>
+                <span class="row-meta">{h.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <p class="lcd-label home-hint">
       <span>Arrow keys to browse. Enter to ask a question.</span>
       <span class="cursor blink" aria-hidden="true"></span>
@@ -25,5 +45,7 @@ const site = getSiteData();
   @media (max-width: 700px) {
     .home-id { flex-direction: column; align-items: flex-start; gap: 16px; }
   }
+  .home-highlights { display: flex; flex-direction: column; gap: 4px; }
+  .home-highlights h2 { font-size: 12px !important; }
   .home-hint { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; }
 </style>

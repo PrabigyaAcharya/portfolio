@@ -26,6 +26,18 @@ const SiteLinksSchema = z.object({
   cv_pdf: z.string().optional(),
 });
 
+// A highlight is a paper from publications.yaml ({ publication, label }) or a
+// free-standing item ({ label, title, detail, href }).
+const HighlightSchema = z.object({
+  label: z.string(),
+  publication: z.string().optional(),
+  title: z.string().optional(),
+  detail: z.string().optional(),
+  href: z.string().optional(),
+}).refine(h => !!h.publication || (!!h.title && !!h.href), {
+  message: "A highlight needs either `publication` or both `title` and `href`",
+});
+
 const SiteSchema = z.object({
   name: z.string(),
   role: z.string(),
@@ -34,6 +46,7 @@ const SiteSchema = z.object({
   links: SiteLinksSchema,
   mcp_endpoint: z.string(),
   research_threads: z.array(ResearchThreadSchema),
+  highlights: z.array(HighlightSchema).default([]),
   // Photo in content/ that scripts/build-portrait.ts turns into the LCD pixel portrait.
   portrait: z.object({ src: z.string(), alt: z.string() }).optional(),
 });
@@ -87,6 +100,7 @@ const CVProjectSchema = z.object({
   description: z.string(),
   tech: z.array(z.string()),
   link: z.string(),
+  demo: z.string().optional(),   // live version, when there is one
 });
 
 const CVSchema = z.object({
@@ -147,6 +161,19 @@ export function getCV(): CV {
 }
 
 // ── Derived helpers ───────────────────────────────────────────────────────────
+
+export interface Highlight { label: string; title: string; detail?: string; href: string }
+
+/** site.yaml highlights with paper references filled in from publications.yaml. */
+export function getHighlights(): Highlight[] {
+  const pubs = new Map(getPublications().map(p => [p.id, p]));
+  return getSiteData().highlights.map(h => {
+    if (!h.publication) return { label: h.label, title: h.title!, detail: h.detail, href: h.href! };
+    const pub = pubs.get(h.publication);
+    if (!pub) throw new Error(`site.yaml highlight: no publication "${h.publication}" in publications.yaml`);
+    return { label: h.label, title: pub.title, detail: h.detail ?? pub.summary ?? pub.venue, href: h.href ?? `/research#${pub.id}` };
+  });
+}
 
 export function getSelectedPublications(): Publication[] {
   return getPublications().filter(p => p.selected);
