@@ -2,12 +2,12 @@
 export const prerender = true;
 
 import type { APIRoute } from 'astro';
-import { getPublications, getSiteData } from '../lib/content';
+import { getResearchPublications, getSiteData } from '../lib/content';
 
 export const GET: APIRoute = (context) => {
   const base = context.site?.href.replace(/\/$/, '') ?? 'https://prabigya.com.np';
   const site = getSiteData();
-  const publications = getPublications();
+  const publications = getResearchPublications();
 
   const lines: string[] = [
     `# Research — ${site.name}`,

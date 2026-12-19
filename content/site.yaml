@@ -44,4 +44,5 @@ research_threads:
     blurb: "Curriculum-grounded question generation in Nepali, organised by Bloom's taxonomy."
   - id: thread-4
     name: "Supervised student research"
+    research_page: false   # its papers stay on the CV and in the API, off /research
     blurb: "Papers co-authored with the undergraduates I supervise at Sunway College Kathmandu, presented at the 2nd MVIC National Conference."

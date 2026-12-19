@@ -1,12 +1,12 @@
 ---
 import Screen from '../layouts/Screen.astro';
 import PublicationEntry from '../components/PublicationEntry.astro';
-import { getSiteData, getPublicationsByYear } from '../lib/content';
+import { getSiteData, getPublicationsByYear, getResearchThreads } from '../lib/content';
 
 const site = getSiteData();
 const byYear = getPublicationsByYear();
 const years = [...byYear.keys()];
-const threads = site.research_threads ?? [];
+const threads = getResearchThreads();
 ---
 <Screen title="Research" description={`Research and publications by ${site.name}`} active="research">
   <div class="view">

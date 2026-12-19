@@ -16,6 +16,8 @@ const ResearchThreadSchema = z.object({
   id: z.string(),
   name: z.string(),
   blurb: z.string(),
+  // false keeps the theme and its papers off /research (they stay on the CV and in the API).
+  research_page: z.boolean().optional().default(true),
 });
 
 const SiteLinksSchema = z.object({
@@ -179,8 +181,18 @@ export function getSelectedPublications(): Publication[] {
   return getPublications().filter(p => p.selected);
 }
 
+/** Themes shown on /research, and the papers under them. */
+export function getResearchThreads() {
+  return getSiteData().research_threads.filter(t => t.research_page);
+}
+export function getResearchPublications(): Publication[] {
+  const shown = new Set(getResearchThreads().map(t => t.id));
+  return getPublications().filter(p => shown.has(p.thread));
+}
+
+/** The /research list, newest year first. */
 export function getPublicationsByYear(): Map<number, Publication[]> {
-  const pubs = getPublications();
+  const pubs = getResearchPublications();
   const byYear = new Map<number, Publication[]>();
   for (const pub of pubs) {
     const list = byYear.get(pub.year) ?? [];

@@ -107,6 +107,7 @@ export interface ResearchThread {
   id: string;
   name: string;
   blurb: string;
+  research_page: boolean;
 }
 
 export interface SiteLinks {

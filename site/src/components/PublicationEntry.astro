@@ -31,7 +31,7 @@ const links = [
 ].filter((l): l is { label: string; href: string } => !!l.href && l.href.length > 0);
 ---
 
-<article class="pub" id={pub.id}>
+<article class="pub" id={pub.id} data-diorama={pub.id}>
   <h3 class="pub-title">{pub.title}</h3>
   <p class="pub-meta">
     <span>{pub.authors.join(', ')}</span>

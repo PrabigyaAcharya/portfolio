@@ -18,9 +18,9 @@ const external = (href: string) => /^https?:/.test(href);
       <section class="home-highlights" aria-labelledby="highlights-title">
         <h2 id="highlights-title" class="lcd-label">Highlights</h2>
         <ul class="lcd-rows">
-          {highlights.map(h => (
+          {highlights.map((h, i) => (
             <li>
-              <a class="lcd-row" href={h.href} target={external(h.href) ? '_blank' : undefined} rel={external(h.href) ? 'noopener noreferrer' : undefined}>
+              <a class="lcd-row" data-diorama={String(i)} href={h.href} target={external(h.href) ? '_blank' : undefined} rel={external(h.href) ? 'noopener noreferrer' : undefined}>
                 <span class="row-main">
                   <span class="row-title">{h.title}</span>
                   {h.detail && <span class="row-sub">{h.detail}</span>}

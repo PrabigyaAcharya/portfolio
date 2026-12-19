@@ -8,7 +8,7 @@
 // A cartridge picked from the drawer (Cartridges.astro) plays on .dev-game;
 // while one is selected, the controls drive the game instead.
 import { getCollection } from 'astro:content';
-import { getSiteData, getPublications, getNow, getCV } from '../lib/content';
+import { getSiteData, getResearchThreads, getNow, getCV } from '../lib/content';
 import Portrait from './Portrait.astro';
 
 export interface Props {
@@ -22,16 +22,14 @@ const FACES = 13;
 const [firstName, ...rest] = site.name.split(' ');
 
 // Trailer lines for each d-pad section, all read from content/.
-const pubs = getPublications();
 const now = getNow();
 const cv = getCV();
 const posts = (await getCollection('notebook', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const sections = [
   { id: 'research', arm: 'up',    label: 'Work',  title: 'Research', href: '/research',
-    lines: [plural(pubs.length, 'publication'), ...site.research_threads.map(t => t.name)] },
+    lines: getResearchThreads().map(t => t.name) },
   { id: 'notebook', arm: 'left',  label: 'Notes', title: 'Notebook', href: '/notebook',
     lines: posts.slice(0, 3).map(p => p.data.title) },
   { id: 'cv',       arm: 'right', label: 'CV',    title: 'CV',       href: '/cv',

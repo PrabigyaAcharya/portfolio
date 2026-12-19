@@ -26,7 +26,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
     <ul class="lcd-rows" id="post-list">
       {posts.map(post => (
         <li data-tags={post.data.tags.join(',')}>
-          <a class="lcd-row" href={`/notebook/${post.slug}`}>
+          <a class="lcd-row" href={`/notebook/${post.slug}`} data-diorama={post.slug}>
             <span class="row-main">
               <span class="row-title">{post.data.title}</span>
               {post.data.summary && <span class="row-sub">{post.data.summary}</span>}

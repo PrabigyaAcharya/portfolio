@@ -6,6 +6,8 @@ export const ResearchThreadSchema = z.object({
   id: z.string(),
   name: z.string(),
   blurb: z.string(),
+  // false keeps the theme and its papers off /research (they stay on the CV and in the API).
+  research_page: z.boolean().optional().default(true),
 });
 
 export const SiteLinksSchema = z.object({

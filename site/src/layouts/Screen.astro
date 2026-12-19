@@ -9,6 +9,7 @@
 // across tab changes instead of reloading with the page.
 import { ClientRouter } from 'astro:transitions';
 import Base from './Base.astro';
+import Diorama from '../components/Diorama.astro';
 import { getSiteData } from '../lib/content';
 
 export type Tab = 'home' | 'research' | 'notebook' | 'now' | 'cv' | 'ask';
@@ -81,6 +82,7 @@ const [firstName, ...rest] = site.name.split(' ');
           </div>
           <slot />
         </div>
+        <Diorama />
       </main>
 
     </section>
@@ -194,6 +196,8 @@ const [firstName, ...rest] = site.name.split(' ');
       const res = await fetch(endpoint);
       if (!res.ok) return;
       const data = await res.json() as { status?: string };
+      // The Now diorama draws the same reading.
+      document.dispatchEvent(new CustomEvent('lab-status', { detail: data }));
       lastStatus = data.status === 'training' ? 'training' : 'idle';
       paint();
     } catch { /* non-critical */ }

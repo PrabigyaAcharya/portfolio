@@ -28,6 +28,35 @@ function readPalette(el: Element): string[] {
     .map(v => css.getPropertyValue(v).trim() || '#000');
 }
 
+/** A drawing surface in LCD pixels on `canvas`, shared by games and dioramas.
+ *  The owner advances `frame`. */
+export function makeGfx(canvas: HTMLCanvasElement, W: number, H: number, scale: number) {
+  canvas.width = W * scale;
+  canvas.height = H * scale;
+  const ctx = canvas.getContext('2d')!;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  const palette = readPalette(canvas);
+  const surface = {
+    frame: 0,
+    ctx,
+    g: {
+      W, H,
+      get frame() { return surface.frame; },
+      clear(shade: Shade = 0) { ctx.fillStyle = palette[shade]; ctx.fillRect(0, 0, W, H); },
+      rect(x, y, w, h, shade) { ctx.fillStyle = palette[shade]; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); },
+      text(str, x, y, shade, align = 'left', size = 8) {
+        ctx.font = `${size}px Silkscreen, ui-monospace, monospace`;
+        ctx.textBaseline = 'top';
+        ctx.textAlign = align;
+        ctx.fillStyle = palette[shade];
+        ctx.fillText(str.toUpperCase(), Math.round(x), Math.round(y));
+      },
+    } as Gfx,
+  };
+  return surface;
+}
+
 export async function mountGame(
   canvas: HTMLCanvasElement,
   cartridgeId: string,
@@ -37,27 +66,8 @@ export async function mountGame(
   if (!cart) throw new Error(`Unknown cartridge: ${cartridgeId}`);
   const game = await cart.load();
 
-  canvas.width = W * SCALE;
-  canvas.height = H * SCALE;
-  const ctx = canvas.getContext('2d')!;
-  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
-  ctx.imageSmoothingEnabled = false;
-  const palette = readPalette(canvas);
-
-  let frame = 0;
-  const g: Gfx = {
-    W, H,
-    get frame() { return frame; },
-    clear(shade: Shade = 0) { ctx.fillStyle = palette[shade]; ctx.fillRect(0, 0, W, H); },
-    rect(x, y, w, h, shade) { ctx.fillStyle = palette[shade]; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); },
-    text(str, x, y, shade, align = 'left', size = 8) {
-      ctx.font = `${size}px Silkscreen, ui-monospace, monospace`;
-      ctx.textBaseline = 'top';
-      ctx.textAlign = align;
-      ctx.fillStyle = palette[shade];
-      ctx.fillText(str.toUpperCase(), Math.round(x), Math.round(y));
-    },
-  };
+  const surface = makeGfx(canvas, W, H, SCALE);
+  const { g, ctx } = surface;
 
   const demoPad = new Pad();
   let mode: Mode = opts.mode;
@@ -70,7 +80,7 @@ export async function mountGame(
   const newGame = () => { state = game.create((Math.random() * 2 ** 32) >>> 0); phase = 'play'; };
 
   function step() {
-    frame++;
+    surface.frame++;
     if (mode === 'demo') {
       if (!state) newGame();
       if (phase === 'play') {
@@ -131,7 +141,7 @@ export async function mountGame(
     let below = top + lines.length * (size + 3) + 6;
     for (const line of hintLines()) { g.text(line, W / 2, below, 2, 'center'); below += 10; }
     if (best !== null) g.text(`best ${game.formatScore(best)}`, W / 2, below + 2, 2, 'center');
-    if (mode !== 'still' && Math.floor(frame / 15) % 2 === 0) g.text('press start', W / 2, H - 22, 3, 'center');
+    if (mode !== 'still' && Math.floor(surface.frame / 15) % 2 === 0) g.text('press start', W / 2, H - 22, 3, 'center');
   }
 
   function drawOver() {
@@ -143,7 +153,7 @@ export async function mountGame(
     g.text('game over', W / 2, by + 5, 3, 'center');
     g.text(game.formatScore(lastScore), W / 2, by + 17, 3, 'center');
     g.text(`best ${game.formatScore(best ?? lastScore)}`, W / 2, by + 27, 2, 'center');
-    if (lock <= 0 && Math.floor(frame / 15) % 2 === 0) g.text('start', W / 2, by + 37, 3, 'center');
+    if (lock <= 0 && Math.floor(surface.frame / 15) % 2 === 0) g.text('start', W / 2, by + 37, 3, 'center');
   }
 
   function render() {
@@ -165,7 +175,7 @@ export async function mountGame(
     acc += Math.min(now - last, 250);
     last = now;
     while (acc >= STEP) { step(); acc -= STEP; }
-    const due = mode === 'demo' ? frame >> 1 : frame;
+    const due = mode === 'demo' ? surface.frame >> 1 : surface.frame;
     if (due !== drawn) { drawn = due; render(); }
   }
 
