@@ -1,10 +1,11 @@
 // AUTO-GENERATED — do not edit by hand; run `npm run bundle-content`
-// Generated at: 2026-12-18T13:25:34.353Z
+// Generated at: 2026-12-19T13:03:14.598Z
 
 export interface ResearchThread {
   id: string;
   name: string;
   blurb: string;
+  research_page: boolean;
 }
 
 export interface SiteLinks {
@@ -137,22 +138,26 @@ export const site: SiteConfig = {
     {
       "id": "thread-1",
       "name": "NLP",
-      "blurb": "Lightweight language models for PII masking in conversational text — accuracy and deployment at the edge."
+      "blurb": "Lightweight language models for PII masking in conversational text — accuracy and deployment at the edge.",
+      "research_page": true
     },
     {
       "id": "thread-2",
       "name": "3D Vision & Scene Understanding",
-      "blurb": "Gaussian splatting for digitizing cultural heritage sites, and hierarchical benchmarks for vision-language understanding of 3D scenes."
+      "blurb": "Gaussian splatting for digitizing cultural heritage sites, and hierarchical benchmarks for vision-language understanding of 3D scenes.",
+      "research_page": true
     },
     {
       "id": "thread-3",
       "name": "NLP for Education",
-      "blurb": "Curriculum-grounded question generation in Nepali, organised by Bloom's taxonomy."
+      "blurb": "Curriculum-grounded question generation in Nepali, organised by Bloom's taxonomy.",
+      "research_page": true
     },
     {
       "id": "thread-4",
       "name": "Supervised student research",
-      "blurb": "Papers co-authored with the undergraduates I supervise at Sunway College Kathmandu, presented at the 2nd MVIC National Conference."
+      "blurb": "Papers co-authored with the undergraduates I supervise at Sunway College Kathmandu, presented at the 2nd MVIC National Conference.",
+      "research_page": false
     }
   ],
   "highlights": [
@@ -302,10 +307,9 @@ export const publications: Publication[] = [
 ];
 
 export const now: NowData = {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "working_on": [
     "Building Preamb, a design and engineering studio for AI founders, with three friends",
-    "Building agents at Cyberensic",
     "Research coordinator at Sunway"
   ],
   "reading": [
@@ -363,11 +367,11 @@ export const cv: CvData = {
       "org": "Cyberensic",
       "role": "AI Engineer",
       "start": "Jun 2026",
-      "end": "Present",
+      "end": "2026",
       "note": "Australia (Remote)",
       "details": [
-        "Lead the AI division and designed the company’s RAG-based AI architecture.",
-        "Migrate manual processes to automated workflows built on Claude agents.",
+        "Led the AI division and designed the company’s RAG-based AI architecture.",
+        "Migrated manual processes to automated workflows built on Claude agents.",
         "Automated compliance checks for standards workflows, replacing manual review with evidence-based assessment."
       ]
     },
